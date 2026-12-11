@@ -28,7 +28,8 @@ localStorage.setItem('kcp_session', JSON.stringify({client_id:'…', client_name
 ## Déploiement
 
 `main` **est la production**. GitHub Pages sert la racine de `main` sur http://kcp-app.88systems.io/
-(cf. `CNAME`). Tout merge sur `main` est une mise en ligne immédiate : travailler en branche
+(cf. `CNAME`), sauf ce que `_config.yml` exclut. Tout ce dépôt est public : un commentaire ne porte ni
+identifiant interne, ni citation, ni nom de client. Tout merge sur `main` est une mise en ligne immédiate : travailler en branche
 `webapp-<sujet>` et passer par une PR.
 
 ## Architecture
@@ -44,7 +45,7 @@ passée. La page ne voit aucune différence — même appel, même corps, même 
 mais un webhook `n8n.88systems.io` ne se cherche pas dans les scénarios Make. Le préfixe du
 commentaire, `Make:` ou `n8n:`, est la seule chose à lire pour savoir où aller.
 
-**Depuis le 2026-10-18, un troisième préfixe : `kcp-api:`.** L'offre Make a pris fin ce jour-là ; la connexion, la réinitialisation, le chat, l'historique et l'invite pointent sur `https://api-kcp.88systems.io`, le service Python de la cellule `PCP056` (`GCP003-KCP/PCP056-Kcp-cloud/+TOOLS/kcp_api/`), décidé par Antoine (« full python partout »). Ses réponses sont celles de Make, au champ près.
+**Depuis le 2026-10-18, un troisième préfixe : `kcp-api:`.** L'offre Make a pris fin ce jour-là ; la connexion, la réinitialisation, le chat, l'historique et l'invite pointent sur `https://api-kcp.88systems.io`, un service Python dont le code vit dans un dépôt privé. Ses réponses sont celles de Make, au champ près.
 
 **L'analyse des périmètres ne se lance pas depuis la page.** `KCP - Analyse
 Perimetres - Trigger` la déclenche le dimanche à 3 h. La page lit le résultat dans
@@ -194,7 +195,7 @@ l'identifiant **sans tirets** dans l'URL. La normalisation se fait uniquement à
 
 Le scénario `chat` reçoit `{id_client, nom_tiroir, mode, message}`. Le nom part **sans
 croisillon** : le scénario préfixe `#` lui-même quand le nom commence par une minuscule — les
-ensembles (`CDP`, `Head`) se résolvent donc aussi. Un nom vide ou introuvable fait partir le
+ensembles se résolvent donc aussi. Un nom vide ou introuvable fait partir le
 dépôt au **SAS** ; la page affiche alors son propre message (« le système rangera… »), jamais le
 « Noté dans # » du scénario.
 
