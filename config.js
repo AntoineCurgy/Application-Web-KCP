@@ -7,21 +7,21 @@
 // ─────────────────────────────────────────────────────────────
 
 const KCP_WEBHOOKS = {
-  auth:         'https://api-kcp.88systems.io/auth/login', // kcp-api: Auth - Login (Python, PCP056)
-  chat:         'https://api-kcp.88systems.io/chat', // kcp-api: Worker_Web_Chat (Python, PCP056)
-  history:      'https://api-kcp.88systems.io/chat/history', // kcp-api: Chat_History (Python, PCP056)
+  auth:         'https://api-kcp.88systems.io/auth/login', // kcp-api: Auth - Login
+  chat:         'https://api-kcp.88systems.io/chat', // kcp-api: Worker_Web_Chat
+  history:      'https://api-kcp.88systems.io/chat/history', // kcp-api: Chat_History
   tiroirs:      'https://n8n.88systems.io/webhook/webapp-tiroirs', // n8n: KCP - WebApp - ListeTiroirs
-  prompt:       'https://api-kcp.88systems.io/chat/prompt', // kcp-api: FetchPrompt (Python, PCP056)
-  creer_tiroir: 'https://api-kcp.88systems.io/creer-document', // kcp-api: Creer Document + Document - Worker (Python, PCP056)
+  prompt:       'https://api-kcp.88systems.io/chat/prompt', // kcp-api: FetchPrompt
+  creer_tiroir: 'https://api-kcp.88systems.io/creer-document', // kcp-api: Creer Document + Document - Worker
   creer_ensemble: 'https://n8n.88systems.io/webhook/creer-ensemble', // n8n: KCP - Creer Ensemble
   update_perimetre: 'https://n8n.88systems.io/webhook/update-perimetre', // n8n: KCP - Update Perimetre Declare
   renommer: 'https://n8n.88systems.io/webhook/renommer-sujet', // n8n: KCP - Renommer Sujet
-  creer_bot: 'https://api-kcp.88systems.io/creer-bot', // kcp-api: Meeting BaaS - Creer Bot (Python, PCP056)
-  reset_password: 'https://api-kcp.88systems.io/auth/reset', // kcp-api: Reset Password (Python, PCP056)
+  creer_bot: 'https://api-kcp.88systems.io/creer-bot', // kcp-api: Meeting BaaS - Creer Bot
+  reset_password: 'https://api-kcp.88systems.io/auth/reset', // kcp-api: Reset Password
   captures: 'https://n8n.88systems.io/webhook/webapp-captures', // n8n: KCP - WebApp - Informations Capturees
   points_a_clarifier: 'https://n8n.88systems.io/webhook/webapp-points', // n8n: KCP - WebApp - Points a clarifier
   reponse_clarification: 'https://n8n.88systems.io/webhook/reponse-clarification', // n8n: KCP - WebApp - Reponse Clarification
-  carte: 'https://api-kcp.88systems.io/webapp/carte', // kcp-api: WebApp - Carte (Python, PCP056)
+  carte: 'https://api-kcp.88systems.io/webapp/carte', // kcp-api: WebApp - Carte
   deplacer: 'https://n8n.88systems.io/webhook/deplacer-sujet', // n8n: KCP - Deplacer Sujet
   restructurer: 'https://hook.eu2.make.com/0mwtqehwa8c85n4don6hqt1cxkluiggp', // Make: KCP - Restructurer
   propositions: 'https://n8n.88systems.io/webhook/webapp-propositions', // n8n: KCP - WebApp - Propositions
