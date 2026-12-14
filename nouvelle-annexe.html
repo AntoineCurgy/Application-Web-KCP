@@ -183,7 +183,7 @@
       // du préfixe, du gabarit copié et des drapeaux de cycle, côté back-end.
       //
       // `parent_id` vaut `N/A` et n'est pas un oubli : une annexe n'est
-      // rattachée à rien, et le back-end pose `GCP001` à tout ce qui ne lui
+      // rattachée à rien, et le back-end pose la racine à tout ce qui ne lui
       // dit rien. Le dire explicitement coûte un mot et évite un faux parent
       // dans les trois moteurs qui lisent la table de l'univers.
       res = await kcpFetch(C.webhooks.creer_tiroir, {
