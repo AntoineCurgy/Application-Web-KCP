@@ -425,7 +425,7 @@ var KCP_FICHE = (function () {
 
   // doc     : la ligne du document dans la réponse `carte`
   // points  : les questions ouvertes du client
-  // racine  : le libellé à afficher pour GCP001 (le prénom)
+  // racine  : le libellé à afficher pour le nœud racine (le prénom)
   function ouvrir(doc, points, racine, ouvreur) {
     if (!doc) return;
     batir();
