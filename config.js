@@ -87,10 +87,34 @@ function kcpGetSession() {
   try { return JSON.parse(localStorage.getItem(KCP_SESSION_KEY) || 'null'); }
   catch (e) { return null; }
 }
-function kcpSetSession(s) { localStorage.setItem(KCP_SESSION_KEY, JSON.stringify(s)); }
-function kcpLogout() { localStorage.removeItem(KCP_SESSION_KEY); location.replace('./login.html'); }
+// Les listes déjà vues que l'appareil garde (sujets, historique, captures,
+// carte, points, propositions), chacune rangée sous le client. Elles se vident
+// à la déconnexion, à une session perdue et au changement de compte : ce qui
+// reste sur l'appareil n'appartient qu'au compte connecté.
+const KCP_COPIES = ['kcp_tiroirs_', 'kcp_history_', 'kcp_captures_', 'kcp_carte_', 'kcp_points_', 'kcp_props_'];
+function kcpViderCopies(garderClient) {
+  try {
+    const garder = garderClient ? '_' + garderClient : null;
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (!k || !KCP_COPIES.some(function (p) { return k.indexOf(p) === 0; })) continue;
+      if (garder && k.slice(-garder.length) === garder) continue;
+      localStorage.removeItem(k);
+    }
+  } catch (e) {}
+}
+function kcpSetSession(s) {
+  kcpViderCopies(s && s.client_id);
+  localStorage.setItem(KCP_SESSION_KEY, JSON.stringify(s));
+}
+function kcpLogout() {
+  localStorage.removeItem(KCP_SESSION_KEY);
+  kcpViderCopies();
+  location.replace('./login.html');
+}
 
 const _kcpSession = kcpGetSession();
+kcpViderCopies(_kcpSession && _kcpSession.client_id);
 
 // Config exposée aux pages. client_id / client_name / notion viennent
 // de la session ; les webhooks sont globaux.
