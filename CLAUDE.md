@@ -160,6 +160,9 @@ Presque tout appel envoie l'identifiant client dans le corps ; **la clé varie s
   périmètre appelle `kcpInvalidateTiroirs()`.
 - **Les autres** — revalidation systématique. Les badges de la barre latérale (`kcpNavBadges()`)
   se servent des caches points et propositions ; seules les pages concernées revalident.
+- **Vidage** — `kcpViderCopies()` retire ces six listes à la déconnexion (`kcpLogout()`), au chargement
+  d'une page sans session, et au changement de compte, où seules celles du compte connecté restent. Un
+  nouveau cache d'une liste ajoute son préfixe à `KCP_COPIES`, sinon il survit à la déconnexion.
 
 ### Réponses des webhooks
 
